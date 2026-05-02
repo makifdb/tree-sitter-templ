@@ -703,3 +703,60 @@ templ Foo() {
                 (interpreted_string_literal_content)))))
         (tag_end
           (element_identifier))))))
+
+===
+Attribute names with expression followed by for loop
+===
+
+templ Foo() {
+	<form
+		{ "dynamic"+"-attr-key" }={ "hello world" }
+	>
+		for i := 0; i < 2; i++ {
+			<span>{ i }</span>
+		}
+	</form>
+}
+
+---
+
+(source_file
+  (component_declaration
+    (component_identifier)
+    (parameter_list)
+    (component_block
+      (element
+        (tag_start
+          (element_identifier)
+          (attribute
+            (expression
+              (binary_expression
+                (interpreted_string_literal
+                  (interpreted_string_literal_content))
+                (interpreted_string_literal
+                  (interpreted_string_literal_content))))
+            (expression
+              (interpreted_string_literal
+                (interpreted_string_literal_content)))))
+        (component_for_statement
+          (for_clause
+            (short_var_declaration
+              (expression_list
+                (identifier))
+              (expression_list
+                (int_literal)))
+            (binary_expression
+              (identifier)
+              (int_literal))
+            (inc_statement
+              (identifier)))
+          (component_block
+            (element
+              (tag_start
+                (element_identifier))
+              (expression
+                (identifier))
+              (tag_end
+                (element_identifier)))))
+        (tag_end
+          (element_identifier))))))

@@ -7926,8 +7926,17 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "attribute_name"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "attribute_name"
+              }
+            ]
           }
         },
         {
@@ -8672,6 +8681,10 @@
     [
       "_expression",
       "dynamic_class_attribute_value"
+    ],
+    [
+      "expression",
+      "component_for_statement"
     ]
   ],
   "precedences": [],

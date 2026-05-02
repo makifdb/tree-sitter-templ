@@ -17,6 +17,7 @@ module.exports = grammar(GO, {
     conflicts: ($, original) => [
         ...original,
         [$._expression, $.dynamic_class_attribute_value],
+        [$.expression, $.component_for_statement],
     ],
 
     rules: {
